@@ -1,1 +1,1 @@
-Welcome to the selinux-kernel wiki!
+*NOTE: This page is a work in progress.*
