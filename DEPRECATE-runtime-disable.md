@@ -1,9 +1,9 @@
-*NOTE: This page is a work in progress.*
+The ability to disable SELinux at runtime is being deprecated in favor of the existing kernel command line switch, `selinux=0`, which allows users to disable SELinux at system boot.  Continuing to support the runtime disable functionality is blocking other internal security improvements that would allow us to harden the Linux Kernel against attack, e.g. marking the kernel's LSM hooks as [`__ro_after_init`](https://medium.com/@bhumikagoyal/linux-kernel-ro-after-init-annotation-a37fc6142450).
 
-The selinuxfs "disable" node allows SELinux to be disabled at runtime prior to a policy being loaded into the kernel.  If disabled via this mechanism, SELinux will remain disabled until the system is rebooted.
+If you are currently disabling SELinux at runtime by setting `SELINUX=disabled` in "/etc/selinux/config" or writing a `0` to "/sys/fs/selinux/disable" on boot, you will need to transition to adding `selinux=0` to your kernel command line at boot.  Documentation on how to do that for several Linux distributions can be found below:
 
-The preferred method of disabling SELinux is via the `selinux=0` boot parameter, but the selinuxfs "disable" node was created to make it easier for systems with primitive bootloaders that did not allow for easy modification of the kernel command line.  Unfortunately, allowing for SELinux to be disabled at runtime makes it difficult to secure the kernel's LSM hooks using the `__ro_after_init` feature.
-
-Thankfully, the need for the SELinux runtime disable appears to be gone, the default Kconfig configuration disables this selinuxfs node, and only one of the major distributions, Fedora, supports disabling SELinux at runtime.  Fedora is in the process of removing the selinuxfs "disable" node and once that is complete we will start the slow process of removing this code from the kernel.
-
-More information on "/sys/fs/selinux/disable" can be found under the `CONFIG_SECURITY_SELINUX_DISABLE` Kconfig option.
+* [Fedora](https://docs.fedoraproject.org/en-US/fedora/f35/system-administrators-guide/kernel-module-driver-configuration/Working_with_the_GRUB_2_Boot_Loader/)
+* [RHEL 8.x](https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/8/html/managing_monitoring_and_updating_the_kernel/configuring-kernel-command-line-parameters_managing-monitoring-and-updating-the-kernel)
+* [Gentoo](https://wiki.gentoo.org/wiki/GRUB2)
+* [Ubuntu](https://help.ubuntu.com/community/BootOptions)
+* [Arch](https://wiki.archlinux.org/title/kernel_parameters)
