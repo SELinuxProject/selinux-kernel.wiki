@@ -7,3 +7,5 @@ If you are currently disabling SELinux at runtime by setting `SELINUX=disabled` 
 * [Gentoo](https://wiki.gentoo.org/wiki/GRUB2)
 * [Ubuntu](https://help.ubuntu.com/community/BootOptions)
 * [Arch](https://wiki.archlinux.org/title/kernel_parameters)
+
+Additional information can be found in the [`CONFIG_SECURITY_SELINUX_DISABLE`](https://cateee.net/lkddb/web-lkddb/SECURITY_SELINUX_DISABLE.html) Kconfig help option or the Linux Kernel's [deprecation notice](https://github.com/SELinuxProject/selinux-kernel/blob/main/Documentation/ABI/obsolete/sysfs-selinux-disable).
