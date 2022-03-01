@@ -1,1 +1,1 @@
-SELinux project page: https://github.com/SELinuxProject
+https://github.com/SELinuxProject
