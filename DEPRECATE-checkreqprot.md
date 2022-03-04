@@ -14,8 +14,8 @@ avc:  denied  { execmem } for  pid=542 comm="ip" scontext=u:r:ip.subj tcontext=u
 avc:  denied  { execute } for  pid=2635 comm="modprobe" path="/lib/modules/5.4.155/aead.ko" dev="overlay" ino=1112 scontext=u:r:kmodloader.subj tcontext=u:r:file.modulesfile tclass=file permissive=0
 ```
 
-**CITATION NEEDED**
-This is because Kernels for Qualcomm chip sets have to be configured with `CONFIG_STRICT_MEMORY_RWX=y` because they do not support
-`CONFIG_STRICT_KERNEL_RWX=y`.
+***CITATION NEEDED***
+*This is because Kernels for Qualcomm chip sets have to be configured with `CONFIG_STRICT_MEMORY_RWX=y` because they do not support
+`CONFIG_STRICT_KERNEL_RWX=y`.*
 
 For additional assistance please see the SELinux [mailing list](http://vger.kernel.org/vger-lists.html#selinux) and [public archive](https://lore.kernel.org/selinux).
