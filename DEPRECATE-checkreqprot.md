@@ -1,6 +1,6 @@
 *NOTE: This page is a work in progress.*
 
-The checkreqprot flag was originally introduced as a compatibility mechanism for legacy userspace and the READ_IMPLIES_EXEC personality flag. However, if set to 1, it weakens security by allowing memory mappings to be made executable without authorization by policy.
+The checkreqprot flag was originally introduced as a compatibility mechanism for legacy userspace and the `READ_IMPLIES_EXEC` personality flag. However, if set to 1, it weakens security by allowing memory mappings to be made executable without authorization by policy.
 
 This tunable could be toggled at kernel build-time with the `CONFIG_SECURITY_SELINUX_CHECKREQPROT_VALUE` kernel configuration setting or at run-time with "/sys/fs/selinux/checkreqprot".
 
@@ -17,3 +17,5 @@ avc:  denied  { execute } for  pid=2635 comm="modprobe" path="/lib/modules/5.4.1
 **CITATION NEEDED**
 This is because Kernels for Qualcomm chip sets have to be configured with `CONFIG_STRICT_MEMORY_RWX=y` because they do not support
 `CONFIG_STRICT_KERNEL_RWX=y`.
+
+For additional assistance please see the SELinux [mailing list](http://vger.kernel.org/vger-lists.html#selinux) and [public archive](https://lore.kernel.org/selinux).
