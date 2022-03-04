@@ -1,10 +1,8 @@
 *NOTE: This page is a work in progress.*
 
-The checkreqprot flag was originally introduced as a compatibility mechanism for legacy userspace and the `READ_IMPLIES_EXEC` personality flag. However, if set to 1, it weakens security by allowing memory mappings to be made executable without authorization by policy.
+The SELinux checkreqprot functionality is being deprecated in the upstream Linux kernel. The checkreqprot feature was originally introduced as a compatibility mechanism for legacy userspace and the [`READ_IMPLIES_EXEC`](https://www.mankier.com/2/personality#Description-READ_IMPLIES_EXEC) personality flag. However, if checkreqprot is enabled it weakens the security of the system by allowing memory mappings to be made executable without authorization by the SELinux policy.
 
-This tunable could be toggled at kernel build-time with the `CONFIG_SECURITY_SELINUX_CHECKREQPROT_VALUE` kernel configuration setting or at run-time with "/sys/fs/selinux/checkreqprot".
-
-Setting checkreqprot to 1 was deprecated with Linux 5.7 and the default value was changed from 1 to 0.
+This checkreqprot functionality could be toggled either at runtime by writing a `0` or `1` to "/sys/fs/selinux/checkreqprot", or at kernel build time with the `CONFIG_SECURITY_SELINUX_CHECKREQPROT_VALUE` kernel configuration setting.
 
 If you encounter suspicious and excessive read and execmem events then that may be due to lack of support for this functionality by your chip set and/or wrong configuration of your kernel.
 
