@@ -1,4 +1,4 @@
-*NOTE: The SELinux checkreqprot functionality was removed in the Linux v6.4 release.*
+***NOTE: The SELinux checkreqprot functionality was removed in the Linux v6.4 release.***
 
 The SELinux checkreqprot functionality is being deprecated in the upstream Linux kernel. The checkreqprot feature was originally introduced as a compatibility mechanism for legacy userspace and the [`READ_IMPLIES_EXEC`](https://www.mankier.com/2/personality#Description-READ_IMPLIES_EXEC) personality flag. However, if checkreqprot is enabled it weakens the security of the system by allowing memory mappings to be made executable without authorization by the SELinux policy.
 
