@@ -1,4 +1,4 @@
-*NOTE: The SELinux checkreqprot functionality was removed in the Linux v6.4 release.*
+***NOTE: The SELinux checkreqprot functionality was removed in the Linux v6.4 release.***
 
 The ability to disable SELinux at runtime is being deprecated in favor of the existing kernel command line switch, `selinux=0`, which allows users to disable SELinux at system boot.  Continuing to support the runtime disable functionality is blocking other internal security improvements that would allow us to harden the Linux Kernel against attack, e.g. marking the kernel's LSM hooks as [`__ro_after_init`](https://medium.com/@bhumikagoyal/linux-kernel-ro-after-init-annotation-a37fc6142450).
 
