@@ -42,3 +42,40 @@ You only need to do this if you plan on making a change to the SELinux reference
 
     git clone https://github.com/SELinuxProject/refpolicy.git
 
+# Build the Kernel
+
+NB You must have installed the build dependencies for building the kernel, e.g.
+
+    sudo dnf build-dep kernel
+
+Then you can configure and build your kernel:
+
+    cd linux
+    # Use the configuration of the kernel you are running.
+    cp /boot/config-$(uname -r) .config
+    # Generate a reduced configuration with only locally-installed modules; accept the defaults for all.
+    yes "" | make localmodconfig
+    # Merge this reduced configuration with the requirements for the selinux testsuite.
+    ./scripts/kconfig/merge_config.sh .config ../selinux-testsuite/defconfig
+    # Optionally, customize your config - see below.
+    make menuconfig
+    # Compile the kernel
+    make
+    # Install the kernel and its modules
+    sudo make modules_install install
+
+NB You may want to do a make menuconfig after the merge_config.sh and selectively enable debugging options under "Kernel hacking". I typically enable many debugging options to automatically catch memory corruption or leaks, locking bugs, etc. Some good ones to make sure you have enabled in your .config when testing your changes:
+
+    CONFIG_PROVE_LOCKING=y
+    CONFIG_DEBUG_OBJECTS=y
+    CONFIG_DEBUG_OBJECTS_RCU_HEAD=y
+    CONFIG_DEBUG_KMEMLEAK=y
+    CONFIG_DEBUG_KMEMLEAK_AUTO_SCAN=y
+    CONFIG_DEBUG_SPINLOCK=y
+    CONFIG_DEBUG_MUTEXES=y
+    CONFIG_DEBUG_LOCK_ALLOC=y
+    CONFIG_DEBUG_ATOMIC_SLEEP=y
+    CONFIG_DEBUG_LIST=y
+    CONFIG_UBSAN=y
+    CONFIG_KASAN=y # This imposes significant overhead so only use for testing
+    CONFIG_KCSAN=y # Ditto
