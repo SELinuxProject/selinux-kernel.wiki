@@ -137,3 +137,63 @@ To temporarily add the permissions to your base policy and policy headers for te
     # When done testing, remove your modified base module and revert the change to all_perms.spt
     sudo semodule -r base
     sudo cp all_perms.spt /usr/share/selinux/devel/include/support
+
+# Possible tasks
+
+SELinux kernel issues are listed at https://github.com/SELinuxProject/selinux-kernel/issues
+
+SELinux userspace issues (some of which also involve kernel changes) are listed at https://github.com/SELinuxProject/selinux/issues
+
+SELinux testsuite issues are listed at https://github.com/SELinuxProject/selinux-testsuite/issues
+
+Outstanding patches for the SELinux kernel, userspace, and testsuite can be found at: https://patchwork.kernel.org/project/selinux/list/
+
+Other potential tasks:
+
+See the separate [SELinux Namespaces](https://github.com/stephensmalley/selinuxns/issues) issue tracker.
+
+# Linux development process
+
+See https://docs.kernel.org/process/development-process.html, https://docs.kernel.org/process/submitting-patches.html, and https://docs.kernel.org/process/coding-style.html to understand how to develop and submit code for Linux in a manner that will improve your odds of acceptance.
+
+# Public mailing list
+
+SELinux has a public mailing list for developers, subscribe via https://subspace.kernel.org/vger.kernel.org.html#selinux. It is generally wise to read relevant postings to the list before beginning any area of new work. Searchable mailing list archives are available externally at https://lore.kernel.org/selinux/ . Patches for SELinux are tracked via https://patchwork.kernel.org/project/selinux/list/ .
+
+# Presentations
+
+The following presentation was a 26-year retrospective on SELinux and its predecessors at the Linux Security Summit in 2019.
+
+Retrospective: 26 Years of Flexible MAC, Linux Security Summit North America 2019, Aug 2019, [Slides](https://static.sched.com/hosted_files/lssna19/e5/LSS2019-Retrospective-16-9.pdf) [Video](https://www.youtube.com/watch?v=AKWFbxbsU3o)
+
+SELinux in Android presentations can be found at http://selinuxproject.org/page/SEAndroid.
+
+# Papers
+
+Two background papers that provide the motivation and explain the underlying security architecture that SELinux embodies.
+
+[The Inevitability of Failure: The Flawed Assumption of Security in Modern Computing Environments](https://www.semanticscholar.org/paper/The-Inevitability-of-Failure%3A-The-Flawed-Assumption-Loscocco-Smalley/124c9cc708beb29680f34f576e8511aa7fdb2083)
+
+[The Flask Security Architecture: System Support for Diverse Security Policies](https://www.semanticscholar.org/paper/The-Flask-Security-Architecture%3A-System-Support-for-Spencer-Smalley/6f1bd065d5ff38b7a1a6b8eee6dc157064723f60)
+
+Papers describing the original SELinux design and reference implementation.
+
+[Integrating Flexible Support for Security Policies into the Linux Operating System](https://www.semanticscholar.org/paper/Integrating-Flexible-Support-for-Security-Policies-Loscocco-Smalley/478920cddb93d13831947673882a4224cefde64a)
+
+[Meeting Critical Security Objectives with Security-Enhanced Linux](https://www.semanticscholar.org/paper/Meeting-Critical-Security-Objectives-with-Linux-Loscocco-Smalley/27c2a553347c34a888f65ba4afcacc9c0afc8d47)
+
+Papers describing the Linux Security Module (LSM) framework on which SELinux is now based.
+
+[Linux Security Module Framework](https://www.kernel.org/doc/ols/2002/ols2002-pages-604-617.pdf)
+
+[Linux Security Modules: General Security Support for the Linux Kernel](https://www.usenix.org/conference/11th-usenix-security-symposium/linux-security-modules-general-security-support-linux)
+
+Technical report describing the re-implementation of SELinux using LSM.
+
+[Implementing SELinux as a Linux Security Module](https://www.semanticscholar.org/paper/Implementing-SELinux-as-a-Linux-Security-Module-Smalley-Vance/a517d5faa1b4759a242c76fea5386c7fdcdf5406)
+
+# Other Resources
+
+Linux source code cross referencer - https://elixir.bootlin.com/linux/latest/source
+The SELinux Notebook - https://github.com/selinuxproject/selinux-notebook
+SELinux By Example - https://www.oreilly.com/library/view/selinux-by-example/0131963694/
