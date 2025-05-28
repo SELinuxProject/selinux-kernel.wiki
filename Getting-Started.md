@@ -165,8 +165,6 @@ SELinux has a public mailing list for developers, subscribe via https://subspace
 The following presentation was a 26-year retrospective on SELinux and its predecessors at the Linux Security Summit in 2019.
 * Retrospective: 26 Years of Flexible MAC, Linux Security Summit North America 2019, Aug 2019, [Slides](https://static.sched.com/hosted_files/lssna19/e5/LSS2019-Retrospective-16-9.pdf) [Video](https://www.youtube.com/watch?v=AKWFbxbsU3o)
 
-SELinux in Android presentations can be found at http://selinuxproject.org/page/SEAndroid.
-
 # Papers
 
 Two background papers that provide the motivation and explain the underlying security architecture that SELinux embodies.
