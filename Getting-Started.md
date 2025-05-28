@@ -84,7 +84,7 @@ NB You may want to do a make menuconfig after the merge_config.sh and selectivel
 
 # Boot your kernel
 
-Before rebooting, make sure you have unhidden the GRUB menu or know how to unhide it at boot so you can select your new kernel, see https://hansdegoede.livejournal.com/19081.html and/or https://fedoraproject.org/wiki/Changes/HiddenGrubMenu
+Before rebooting, make sure you have unhidden the GRUB menu or know how to unhide it at boot so you can select your new kernel, see https://fedoraproject.org/wiki/Changes/HiddenGrubMenu
 
     sudo reboot
 
