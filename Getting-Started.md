@@ -40,7 +40,7 @@ You only need this if you plan on using/testing a feature that depends on a newe
 
 ## (Optional) Clone the SELinux reference policy
 
-You only need to do this if you plan on making a change to the SELinux reference policy too, e.g. defining new permissions. However, even for defining new permissions, you can often achieve that locally without needing to rebuild the entire policy through a local policy module or by extracting and patching the base module (e.g. semodule -c -E base; vi base.cil; semodule -i base.cil), see [Fix policy problems].
+You only need to do this if you plan on making a change to the SELinux reference policy too, e.g. defining new permissions. However, even for defining new permissions, you can often achieve that locally without needing to rebuild the entire policy through a local policy module or by extracting and patching the base module (e.g. semodule -c -E base; vi base.cil; semodule -i base.cil), see [Add new permissions](#add-new-permissions).
 
     git clone https://github.com/SELinuxProject/refpolicy.git
 
@@ -111,7 +111,7 @@ Confirm that there are no failures.
 
 Refer to https://docs.kernel.org/process/debugging/index.html
 
-# Adding new SELinux permission checks
+# Add new permissions
 
 To add a new class and/or permission to the SELinux kernel code, edit linux/security/selinux/include/classmap.h in the kernel tree and add your definition. This will define the class and/or permission for use in the kernel; the corresponding symbol definitions will be automatically generated during the kernel build. If not defined in the policy, then the class and/or permission will be handled in accordance with your policy's handle_unknown definition, which can be reject (refuse to load the policy), deny (deny the undefined class/permission), or allow (allow the undefined class/permission). handle_unknown is set to allow in modern Fedora policies.
 
