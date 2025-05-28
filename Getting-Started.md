@@ -79,3 +79,34 @@ NB You may want to do a make menuconfig after the merge_config.sh and selectivel
     CONFIG_UBSAN=y
     CONFIG_KASAN=y # This imposes significant overhead so only use for testing
     CONFIG_KCSAN=y # Ditto
+
+# Boot your kernel
+
+Before rebooting, make sure you have unhidden the GRUB menu or know how to unhide it at boot so you can select your new kernel, see https://hansdegoede.livejournal.com/19081.html and/or https://fedoraproject.org/wiki/Changes/HiddenGrubMenu
+
+    sudo reboot
+
+# Test your kernel
+
+Verify that you are running the kernel you built.
+
+    # Check that the correct version and your username@hostname is listed along with the build timestamp.
+    cat /proc/version
+
+Build and run the SELinux kernel testsuite. NB This requires that you have installed the dependencies mentioned in the README, ala:
+
+    sudo dnf install perl-Test perl-Test-Harness perl-Test-Simple selinux-policy-devel gcc libselinux-devel net-tools netlabel_tools iptables lksctp-tools-devel attr libbpf-devel keyutils-libs-devel quota xfsprogs-devel libuuid-devel   e2fsprogs jfsutils dosfstools rdma-core-devel
+
+The above list may be incomplete; always check the README for the most current list.
+Then you can run the testsuite.
+
+    cd selinux-testsuite
+    sudo make test
+
+Confirm that there are no failures.
+
+# Debug your kernel
+
+Refer to https://docs.kernel.org/process/debugging/index.html
+
+
