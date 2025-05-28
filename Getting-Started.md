@@ -150,9 +150,7 @@ SELinux testsuite issues are listed at https://github.com/SELinuxProject/selinux
 
 Outstanding patches for the SELinux kernel, userspace, and testsuite can be found at: https://patchwork.kernel.org/project/selinux/list/
 
-Other potential tasks:
-
-See the separate [SELinux Namespaces](https://github.com/stephensmalley/selinuxns/issues) issue tracker.
+See the separate [SELinux Namespaces](https://github.com/stephensmalley/selinuxns/issues) issue tracker for SELinux namespace tasks.
 
 # Linux development process
 
