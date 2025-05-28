@@ -1,3 +1,5 @@
+When doing SELinux development, it is easiest to use a Linux distribution that enables SELinux by default, like Fedora and any of its derivatives. Otherwise you will need to work through enabling SELinux and ensuring you have a working base policy before you can develop and test new enhancements or bug fixes.
+
 # Get the Source Code
 ## Clone the dev branch of the SELinux kernel tree
 
@@ -109,4 +111,29 @@ Confirm that there are no failures.
 
 Refer to https://docs.kernel.org/process/debugging/index.html
 
+# Adding new SELinux permission checks
 
+To add a new class and/or permission to the SELinux kernel code, edit linux/security/selinux/include/classmap.h in the kernel tree and add your definition. This will define the class and/or permission for use in the kernel; the corresponding symbol definitions will be automatically generated during the kernel build. If not defined in the policy, then the class and/or permission will be handled in accordance with your policy's handle_unknown definition, which can be reject (refuse to load the policy), deny (deny the undefined class/permission), or allow (allow the undefined class/permission). handle_unknown is set to allow in modern Fedora policies.
+
+Then, update the policy to define the permission and allow it where needed. Ultimately, this should be done by creating and submitting a patch to the [refpolicy](https://github.com/SELinuxProject/refpolicy/wiki/HowToContribute) (an example can be seen [here](https://github.com/SELinuxProject/refpolicy/commit/4f2f60bd705102a2c38e58de5fe7dc394c74dbf6)) but for testing purposes, you can locally add the new permission to your base policy and policy headers so that you can exercise the new permissions in a test that you add to the [selinux-testsuite](https://github.com/SELinuxProject/selinux-testsuite) (an example can be found at this [link](https://github.com/SELinuxProject/selinux-testsuite/commit/023b79b8319e5fe222fb5af892c579593e1cbc50)).
+
+To update refpolicy, edit [refpolicy/policy/flask/security_classes](https://github.com/SELinuxProject/refpolicy/blob/main/policy/flask/security_classes) and/or [access_vectors](https://github.com/SELinuxProject/refpolicy/blob/main/policy/flask/access_vectors) in the refpolicy tree and add your definition. This will define the class and permission for use in the policy. You generally need to add the class and/or permission at the end of the existing list of classes or permissions for that class for backward compatibility with older kernels. The class and/or permission definition in policy need not line up with the definition in the kernel's classmap, as the values will be dynamically mapped by the kernel. Then add allow rules as appropriate to the policy for the new permissions - at a minimum you need to ensure that unconfined domains are allowed the new permissions. You likely do NOT want to load this policy into the kernel on your test system because Fedora policy has significant changes and stock refpolicy is unlikely to work out of the box. You can however test building and installing the refpolicy with your patch to its own policy directory separate from the Fedora policy. If you truly want to test loading your patched refpolicy, the best way is to download the source RPM for selinux-policy-targeted, modify it to include your change as an additional patch, and rebuild it so that you retain all of the Fedora changes.
+
+To temporarily add the permissions to your base policy and policy headers for testing purposes, you can do the following:
+
+    # Extract base policy module in CIL format 
+    sudo semodule -c -E base
+    # Edit and add your new permissions to the list of permissions in the class declaration.
+    # Or if introducing a new class, add a new class declaration, which can be done in a separate module instead.
+    # If the permission is likely to be required by other processes that are running, you should also add allow
+    # rules for the new permission to avoid breaking them.
+    vi base.cil
+    # Install the modified base module with your permission defined.
+    sudo semodule -i base.cil
+    # Edit the all_classname_perms macro to declare permission for use in test policy .te files
+    sudo dnf install selinux-policy-devel
+    cp /usr/share/selinux/devel/include/support/all_perms.spt .
+    sudo vi /usr/share/selinux/devel/include/support/all_perms.spt
+    # When done testing, remove your modified base module and revert the change to all_perms.spt
+    sudo semodule -r base
+    sudo cp all_perms.spt /usr/share/selinux/devel/include/support
