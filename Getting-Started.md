@@ -36,7 +36,7 @@ You only need this if you plan on using/testing a feature that depends on a newe
     # If you need a feature that depends on newer selinux userspace than your distribution package,
     # follow the instructions in the README.md to build and install the userspace components.
     # NB Make sure you specify your LIBDIR and SHLIBDIR so that you don't accidentally install
-    # 64-bit libraries to /lib instead of /lib64.`
+    # 64-bit libraries to /lib instead of /lib64.
 
 ## (Optional) Clone the SELinux reference policy
 
@@ -162,20 +162,34 @@ SELinux has a public mailing list for developers, subscribe via https://subspace
 
 # Presentations
 
-The following presentation was a 26-year retrospective on SELinux and its predecessors at the Linux Security Summit in 2019.
-* Retrospective: 26 Years of Flexible MAC, Linux Security Summit North America 2019, Aug 2019, [Slides](https://static.sched.com/hosted_files/lssna19/e5/LSS2019-Retrospective-16-9.pdf) [Video](https://www.youtube.com/watch?v=AKWFbxbsU3o)
+* State of SELinux semi-annual presentations from Linux Security Summit, https://paul-moore.com/presentations
+
+* Retrospective: 26 Years of Flexible MAC, Linux Security Summit North America 2019, [Slides](https://static.sched.com/hosted_files/lssna19/e5/LSS2019-Retrospective-16-9.pdf) [Video](https://www.youtube.com/watch?v=AKWFbxbsU3o)
+
+* [Security Enhancements for Android](https://events.static.linuxfound.org/sites/events/files/slides/abs2014_seforandroid_smalley.pdf), Android Builders Summit 2014. 
+
+* [Security Enhanced Android: Bringing Flexible MAC to Android](https://www.ndss-symposium.org/wp-content/uploads/2017/09/Presentation02_4.pdf), Network and Distributed System Security Symposium 2013. 
+
+* [Demystifying SELinux](https://major.io/wp-content/uploads/2013/05/demystifying_selinux.pdf), 2013.
+
+* [Demystifying SELinux Part Two](https://youtu.be/3YMSG-lfPfg), 2014
+
+* [Introduction to SELinux](https://drive.google.com/file/d/1Cy1TvBbk0bNZnoSRSrHYKUaxKRolF0GQ/view?usp=drivesdk), 2010.
+
+* [Type Enforcement, Flask & SELinux](https://drive.google.com/file/d/1ioTAhQxv3ybtUTCkMBc_Qzom3yZ_H1gV/view?usp=drivesdk), 2007.
 
 # Papers
 
 Two background papers that provide the motivation and explain the underlying security architecture that SELinux embodies.
 
-* [The Inevitability of Failure: The Flawed Assumption of Security in Modern Computing Environments](https://www.semanticscholar.org/paper/The-Inevitability-of-Failure%3A-The-Flawed-Assumption-Loscocco-Smalley/124c9cc708beb29680f34f576e8511aa7fdb2083)
-* [The Flask Security Architecture: System Support for Diverse Security Policies](https://www.semanticscholar.org/paper/The-Flask-Security-Architecture%3A-System-Support-for-Spencer-Smalley/6f1bd065d5ff38b7a1a6b8eee6dc157064723f60)
+* [The Inevitability of Failure: The Flawed Assumption of Security in Modern Computing Environments](https://www.nsa.gov/portals/75/documents/resources/everyone/digital-media-center/publications/research-papers/the-inevitability-of-failure-paper.pdf)
+
+* [The Flask Security Architecture: System Support for Diverse Security Policies](https://www.usenix.org/conference/8th-usenix-security-symposium/flask-security-architecture-system-support-diverse-security)
 
 Papers describing the original SELinux design and reference implementation.
 
-* [Integrating Flexible Support for Security Policies into the Linux Operating System](https://www.semanticscholar.org/paper/Integrating-Flexible-Support-for-Security-Policies-Loscocco-Smalley/478920cddb93d13831947673882a4224cefde64a)
-* [Meeting Critical Security Objectives with Security-Enhanced Linux](https://www.semanticscholar.org/paper/Meeting-Critical-Security-Objectives-with-Linux-Loscocco-Smalley/27c2a553347c34a888f65ba4afcacc9c0afc8d47)
+* [Integrating Flexible Support for Security Policies into the Linux Operating System](https://www.usenix.org/conference/2001-usenix-annual-technical-conference/integrating-Flexible-Support-security-policies) 
+* [Meeting Critical Security Objectives with Security-Enhanced Linux](https://media.defense.gov/2021/Jul/29/2002815742/-1/-1/0/MEETING-CRITICAL-SECURITY-OBJECTIVES-WITH-SELINUX-PAPER.PDF)
 
 Papers describing the Linux Security Module (LSM) framework on which SELinux is now based.
 
@@ -183,7 +197,10 @@ Papers describing the Linux Security Module (LSM) framework on which SELinux is 
 * [Linux Security Modules: General Security Support for the Linux Kernel](https://www.usenix.org/conference/11th-usenix-security-symposium/linux-security-modules-general-security-support-linux)
 
 Technical report describing the re-implementation of SELinux using LSM.
-* [Implementing SELinux as a Linux Security Module](https://www.semanticscholar.org/paper/Implementing-SELinux-as-a-Linux-Security-Module-Smalley-Vance/a517d5faa1b4759a242c76fea5386c7fdcdf5406)
+* [Implementing SELinux as a Linux Security Module](https://www.nsa.gov/portals/75/documents/resources/everyone/digital-media-center/publications/research-papers/implementing-selinux-as-linux-security-module-report.pdf)
+
+Paper describing the original implementation of SELinux for Android. 
+* [Security Enhanced Android: Bringing Flexible MAC to Android](https://www.ndss-symposium.org/ndss2013/ndss-2013-programme/security-enhanced-se-android-bringing-flexible-mac-android/)
 
 # Other Resources
 
