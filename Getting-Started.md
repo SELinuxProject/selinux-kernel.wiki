@@ -209,7 +209,7 @@ Papers describing the Linux Security Module (LSM) framework on which SELinux is 
 
 Technical report describing the re-implementation of SELinux using LSM.
 
-* [Implementing SELinux as a Linux Security Module](https://www.nsa.gov/portals/75/documents/resources/everyone/digital-media-center/publications/research-papers/implementing-selinux-as-linux-security-module-report.pdf), 2002.
+* [Implementing SELinux as a Linux Security Module](https://www.nsa.gov/portals/75/documents/resources/everyone/digital-media-center/publications/research-papers/implementing-selinux-as-linux-security-module-report.pdf).
 
 Paper describing the original implementation of SELinux for Android. 
 
