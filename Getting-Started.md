@@ -164,7 +164,7 @@ SELinux has a public mailing list for developers, subscribe via https://subspace
 
 # Presentations
 
-First public presentation at 2001 Linux Kernel Summit
+2001 Linux Kernel Summit
 * [Security-Enhanced Linux](https://www.nsa.gov/portals/75/documents/what-we-do/research/selinux/documentation/presentations/2001-kernel-summit-selinux-presentation.pdf), 2001.
 
 Background/tutorials
