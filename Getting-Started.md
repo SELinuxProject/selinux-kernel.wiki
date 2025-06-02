@@ -162,21 +162,26 @@ SELinux has a public mailing list for developers, subscribe via https://subspace
 
 # Presentations
 
-* State of SELinux semi-annual presentations from Linux Security Summit, https://paul-moore.com/presentations
+Background/tutorials
 
-* Retrospective: 26 Years of Flexible MAC, Linux Security Summit North America 2019, [Slides](https://static.sched.com/hosted_files/lssna19/e5/LSS2019-Retrospective-16-9.pdf) [Video](https://www.youtube.com/watch?v=AKWFbxbsU3o)
-
-* [Security Enhancements for Android](https://events.static.linuxfound.org/sites/events/files/slides/abs2014_seforandroid_smalley.pdf), Android Builders Summit 2014. 
-
-* [Security Enhanced Android: Bringing Flexible MAC to Android](https://www.ndss-symposium.org/wp-content/uploads/2017/09/Presentation02_4.pdf), Network and Distributed System Security Symposium 2013. 
-
-* [Demystifying SELinux](https://major.io/wp-content/uploads/2013/05/demystifying_selinux.pdf), 2013.
-
-* [Demystifying SELinux Part Two](https://youtu.be/3YMSG-lfPfg), 2014
+* [Type Enforcement, Flask & SELinux](https://drive.google.com/file/d/1ioTAhQxv3ybtUTCkMBc_Qzom3yZ_H1gV/view?usp=drivesdk), 2007.
 
 * [Introduction to SELinux](https://drive.google.com/file/d/1Cy1TvBbk0bNZnoSRSrHYKUaxKRolF0GQ/view?usp=drivesdk), 2010.
 
-* [Type Enforcement, Flask & SELinux](https://drive.google.com/file/d/1ioTAhQxv3ybtUTCkMBc_Qzom3yZ_H1gV/view?usp=drivesdk), 2007.
+* [Demystifying SELinux](https://major.io/wp-content/uploads/2013/05/demystifying_selinux.pdf), 2013.
+
+* [Demystifying SELinux Part Two](https://youtu.be/3YMSG-lfPfg), 2014.
+
+* Retrospective: 26 Years of Flexible MAC, Linux Security Summit North America 2019, [Slides](https://static.sched.com/hosted_files/lssna19/e5/LSS2019-Retrospective-16-9.pdf) [Video](https://www.youtube.com/watch?v=AKWFbxbsU3o)
+
+SELinux for Android
+
+* [Security Enhanced Android: Bringing Flexible MAC to Android](https://www.ndss-symposium.org/wp-content/uploads/2017/09/Presentation02_4.pdf), Network and Distributed System Security Symposium 2013. 
+
+* [Security Enhancements for Android](https://events.static.linuxfound.org/sites/events/files/slides/abs2014_seforandroid_smalley.pdf), Android Builders Summit 2014. 
+
+State of SELinux semi-annual presentations from Linux Security Summit
+* https://paul-moore.com/presentations
 
 # Papers
 
