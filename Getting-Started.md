@@ -1,3 +1,5 @@
+# Build Environment
+
 When doing SELinux development, it is easiest to use a Linux distribution that enables SELinux by default, like Fedora and any of its derivatives. Otherwise you will need to work through enabling SELinux and ensuring you have a working base policy before you can develop and test new enhancements or bug fixes.
 
 # Get the Source Code
@@ -176,36 +178,42 @@ Background/tutorials
 
 SELinux for Android
 
-* [Security Enhanced Android: Bringing Flexible MAC to Android](https://www.ndss-symposium.org/wp-content/uploads/2017/09/Presentation02_4.pdf), Network and Distributed System Security Symposium 2013. 
+* [Laying a Secure Foundation for Mobile Devices](https://www.ndss-symposium.org/wp-content/uploads/2017/09/Presentation_Smalley.pdf), 2013 Network and Distributed System Security (NDSS) Symposium.
 
-* [Security Enhancements for Android](https://events.static.linuxfound.org/sites/events/files/slides/abs2014_seforandroid_smalley.pdf), Android Builders Summit 2014. 
+* [Security Enhanced Android: Bringing Flexible MAC to Android](https://www.ndss-symposium.org/wp-content/uploads/2017/09/Presentation02_4.pdf), 2013 Network and Distributed System Security (NDSS) Symposium. 
 
-State of SELinux semi-annual presentations from Linux Security Summit
+* [Security Enhancements for Android](https://events.static.linuxfound.org/sites/events/files/slides/abs2014_seforandroid_smalley.pdf), 2014 Android Builders Summit. 
+
+State of SELinux semi-annual presentations from Linux Security Summit (LSS)
 * https://paul-moore.com/presentations
 
 # Papers
 
 Two background papers that provide the motivation and explain the underlying security architecture that SELinux embodies.
 
-* [The Inevitability of Failure: The Flawed Assumption of Security in Modern Computing Environments](https://www.nsa.gov/portals/75/documents/resources/everyone/digital-media-center/publications/research-papers/the-inevitability-of-failure-paper.pdf)
+* [The Inevitability of Failure: The Flawed Assumption of Security in Modern Computing Environments](https://www.nsa.gov/portals/75/documents/resources/everyone/digital-media-center/publications/research-papers/the-inevitability-of-failure-paper.pdf), 21st National Information Systems Security Conference (NISSC), 1998.
 
-* [The Flask Security Architecture: System Support for Diverse Security Policies](https://www.usenix.org/conference/8th-usenix-security-symposium/flask-security-architecture-system-support-diverse-security)
+* [The Flask Security Architecture: System Support for Diverse Security Policies](https://www.usenix.org/conference/8th-usenix-security-symposium/flask-security-architecture-system-support-diverse-security), 8th USENIX Security Symposium, 1999.
 
 Papers describing the original SELinux design and reference implementation.
 
-* [Integrating Flexible Support for Security Policies into the Linux Operating System](https://www.usenix.org/conference/2001-usenix-annual-technical-conference/integrating-Flexible-Support-security-policies) 
-* [Meeting Critical Security Objectives with Security-Enhanced Linux](https://media.defense.gov/2021/Jul/29/2002815742/-1/-1/0/MEETING-CRITICAL-SECURITY-OBJECTIVES-WITH-SELINUX-PAPER.PDF)
+* [Integrating Flexible Support for Security Policies into the Linux Operating System](https://www.usenix.org/conference/2001-usenix-annual-technical-conference/integrating-Flexible-Support-security-policies), 2001 USENIX Annual Technical Conference.
+ 
+* [Meeting Critical Security Objectives with Security-Enhanced Linux](https://media.defense.gov/2021/Jul/29/2002815742/-1/-1/0/MEETING-CRITICAL-SECURITY-OBJECTIVES-WITH-SELINUX-PAPER.PDF), 2001 Ottawa Linux Symposium.
 
 Papers describing the Linux Security Module (LSM) framework on which SELinux is now based.
 
-* [Linux Security Module Framework](https://www.kernel.org/doc/ols/2002/ols2002-pages-604-617.pdf)
-* [Linux Security Modules: General Security Support for the Linux Kernel](https://www.usenix.org/conference/11th-usenix-security-symposium/linux-security-modules-general-security-support-linux)
+* [Linux Security Module Framework](https://www.kernel.org/doc/ols/2002/ols2002-pages-604-617.pdf), 2002 Ottawa Linux Symposium.
+
+* [Linux Security Modules: General Security Support for the Linux Kernel](https://www.usenix.org/conference/11th-usenix-security-symposium/linux-security-modules-general-security-support-linux), 11th USENIX Security Symposium, 2002.
 
 Technical report describing the re-implementation of SELinux using LSM.
-* [Implementing SELinux as a Linux Security Module](https://www.nsa.gov/portals/75/documents/resources/everyone/digital-media-center/publications/research-papers/implementing-selinux-as-linux-security-module-report.pdf)
+
+* [Implementing SELinux as a Linux Security Module](https://www.nsa.gov/portals/75/documents/resources/everyone/digital-media-center/publications/research-papers/implementing-selinux-as-linux-security-module-report.pdf), 2002.
 
 Paper describing the original implementation of SELinux for Android. 
-* [Security Enhanced Android: Bringing Flexible MAC to Android](https://www.ndss-symposium.org/ndss2013/ndss-2013-programme/security-enhanced-se-android-bringing-flexible-mac-android/)
+
+* [Security Enhanced Android: Bringing Flexible MAC to Android](https://www.ndss-symposium.org/ndss2013/ndss-2013-programme/security-enhanced-se-android-bringing-flexible-mac-android/), 2013 Network and Distributed System Security (NDSS) Symposium.
 
 # Other Resources
 
