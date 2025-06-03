@@ -187,7 +187,7 @@ SELinux for Android
 
 * [Security Enhancements for Android](https://events.static.linuxfound.org/sites/events/files/slides/abs2014_seforandroid_smalley.pdf), 2014 Android Builders Summit.
 
-* [Protecting the Android TCB with SELinux](https://kernsec.org/files/lss2014/lss2014_androidtcb_smalley.pdf) 
+* [Protecting the Android TCB with SELinux](https://kernsec.org/files/lss2014/lss2014_androidtcb_smalley.pdf), 2014 Linux Security Summit 
 
 State of SELinux semi-annual presentations from Linux Security Summit (LSS)
 * https://paul-moore.com/presentations
