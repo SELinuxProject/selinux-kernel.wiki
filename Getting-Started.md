@@ -167,7 +167,7 @@ SELinux has a public mailing list for developers, subscribe via https://subspace
 2001 Linux Kernel Summit
 * [Security-Enhanced Linux](https://www.nsa.gov/portals/75/documents/what-we-do/research/selinux/documentation/presentations/2001-kernel-summit-selinux-presentation.pdf), 2001.
 
-Background/tutorials
+Intros, Tutorials, and Retrospectives
 
 * [Type Enforcement, Flask & SELinux](https://drive.google.com/file/d/1ioTAhQxv3ybtUTCkMBc_Qzom3yZ_H1gV/view?usp=drivesdk), 2007.
 
@@ -185,7 +185,9 @@ SELinux for Android
 
 * [Security Enhanced Android: Bringing Flexible MAC to Android](https://www.ndss-symposium.org/wp-content/uploads/2017/09/Presentation02_4.pdf), 2013 Network and Distributed System Security (NDSS) Symposium. 
 
-* [Security Enhancements for Android](https://events.static.linuxfound.org/sites/events/files/slides/abs2014_seforandroid_smalley.pdf), 2014 Android Builders Summit. 
+* [Security Enhancements for Android](https://events.static.linuxfound.org/sites/events/files/slides/abs2014_seforandroid_smalley.pdf), 2014 Android Builders Summit.
+
+* [Protecting the Android TCB with SELinux](https://kernsec.org/files/lss2014/lss2014_androidtcb_smalley.pdf) 
 
 State of SELinux semi-annual presentations from Linux Security Summit (LSS)
 * https://paul-moore.com/presentations
