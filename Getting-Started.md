@@ -214,7 +214,7 @@ Technical report describing the re-implementation of SELinux using LSM.
 
 * [Implementing SELinux as a Linux Security Module](https://www.nsa.gov/portals/75/documents/resources/everyone/digital-media-center/publications/research-papers/implementing-selinux-as-linux-security-module-report.pdf).
 
-Paper describing the original implementation of SELinux for Android. 
+Paper describing the initial Android SELinux reference implementation that was later adopted into mainline Android.
 
 * [Security Enhanced Android: Bringing Flexible MAC to Android](https://www.ndss-symposium.org/ndss2013/ndss-2013-programme/security-enhanced-se-android-bringing-flexible-mac-android/), 2013 Network and Distributed System Security (NDSS) Symposium.
 
