@@ -81,8 +81,8 @@ NB You may want to do a make menuconfig after the merge_config.sh and selectivel
     CONFIG_DEBUG_ATOMIC_SLEEP=y
     CONFIG_DEBUG_LIST=y
     CONFIG_UBSAN=y
-    CONFIG_KASAN=y # This imposes significant overhead so only use for testing
-    CONFIG_KCSAN=y # Ditto
+    CONFIG_KASAN=y # This imposes significant overhead so only use for testing; enable KFENCE instead for production.
+    CONFIG_KCSAN=y # Likewise imposes significant overhead and generates many false positives, only use for testing.
 
 # Boot your kernel
 
