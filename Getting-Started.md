@@ -162,71 +162,12 @@ See https://docs.kernel.org/process/development-process.html, https://docs.kerne
 
 SELinux has a public mailing list for developers, subscribe via https://subspace.kernel.org/vger.kernel.org.html#selinux. It is generally wise to read relevant postings to the list before beginning any area of new work. Searchable mailing list archives are available externally at https://lore.kernel.org/selinux/ . Patches for SELinux are tracked via https://patchwork.kernel.org/project/selinux/list/ .
 
-# Presentations
-
-2001 Linux Kernel Summit
-* [Security-Enhanced Linux](https://www.nsa.gov/portals/75/documents/what-we-do/research/selinux/documentation/presentations/2001-kernel-summit-selinux-presentation.pdf), 2001.
-
-Intros, Tutorials, and Retrospectives
-
-* [Type Enforcement, Flask & SELinux](https://drive.google.com/file/d/1ioTAhQxv3ybtUTCkMBc_Qzom3yZ_H1gV/view?usp=drivesdk), 2007.
-
-* [Introduction to SELinux](https://drive.google.com/file/d/1Cy1TvBbk0bNZnoSRSrHYKUaxKRolF0GQ/view?usp=drivesdk), 2010.
-
-* [Demystifying SELinux](https://major.io/wp-content/uploads/2013/05/demystifying_selinux.pdf), 2013.
-
-* [Demystifying SELinux Part Two](https://youtu.be/3YMSG-lfPfg), 2014.
-
-* Retrospective: 26 Years of Flexible MAC, Linux Security Summit North America 2019, [Slides](https://static.sched.com/hosted_files/lssna19/e5/LSS2019-Retrospective-16-9.pdf) [Video](https://www.youtube.com/watch?v=AKWFbxbsU3o)
-
-SELinux for Android
-
-* [Laying a Secure Foundation for Mobile Devices](https://www.ndss-symposium.org/wp-content/uploads/2017/09/Presentation_Smalley.pdf), 2013 Network and Distributed System Security (NDSS) Symposium.
-
-* [Security Enhanced Android: Bringing Flexible MAC to Android](https://www.ndss-symposium.org/wp-content/uploads/2017/09/Presentation02_4.pdf), 2013 Network and Distributed System Security (NDSS) Symposium. 
-
-* [Security Enhancements for Android](https://events.static.linuxfound.org/sites/events/files/slides/abs2014_seforandroid_smalley.pdf), 2014 Android Builders Summit.
-
-* [Protecting the Android TCB with SELinux](https://kernsec.org/files/lss2014/lss2014_androidtcb_smalley.pdf), 2014 Linux Security Summit.
-
-* [SELinux in Android Lollipop and Marshmallow](https://kernsec.org/files/lss2015/lss2015_selinuxinandroidlollipopandm_smalley.pdf), 2015 Linux Security Summit.
-
-State of SELinux semi-annual presentations from Linux Security Summit (LSS)
-* https://paul-moore.com/presentations
-
-# Papers
-
-Two background papers that provide the motivation and explain the underlying security architecture that SELinux embodies.
-
-* [The Inevitability of Failure: The Flawed Assumption of Security in Modern Computing Environments](https://www.nsa.gov/portals/75/documents/resources/everyone/digital-media-center/publications/research-papers/the-inevitability-of-failure-paper.pdf), 21st National Information Systems Security Conference (NISSC), 1998.
-
-* [The Flask Security Architecture: System Support for Diverse Security Policies](https://www.usenix.org/conference/8th-usenix-security-symposium/flask-security-architecture-system-support-diverse-security), 8th USENIX Security Symposium, 1999.
-
-Papers describing the original SELinux design and reference implementation.
-
-* [Integrating Flexible Support for Security Policies into the Linux Operating System](https://www.usenix.org/conference/2001-usenix-annual-technical-conference/integrating-Flexible-Support-security-policies), 2001 USENIX Annual Technical Conference.
- 
-* [Meeting Critical Security Objectives with Security-Enhanced Linux](https://media.defense.gov/2021/Jul/29/2002815742/-1/-1/0/MEETING-CRITICAL-SECURITY-OBJECTIVES-WITH-SELINUX-PAPER.PDF), 2001 Ottawa Linux Symposium.
-
-Papers describing the Linux Security Module (LSM) framework on which SELinux is now based.
-
-* [Linux Security Module Framework](https://www.kernel.org/doc/ols/2002/ols2002-pages-604-617.pdf), 2002 Ottawa Linux Symposium.
-
-* [Linux Security Modules: General Security Support for the Linux Kernel](https://www.usenix.org/conference/11th-usenix-security-symposium/linux-security-modules-general-security-support-linux), 11th USENIX Security Symposium, 2002.
-
-Technical report describing the re-implementation of SELinux using LSM.
-
-* [Implementing SELinux as a Linux Security Module](https://www.nsa.gov/portals/75/documents/resources/everyone/digital-media-center/publications/research-papers/implementing-selinux-as-linux-security-module-report.pdf).
-
-Paper describing the initial Android SELinux reference implementation that was later adopted into mainline Android.
-
-* [Security Enhanced Android: Bringing Flexible MAC to Android](https://www.ndss-symposium.org/ndss2013/ndss-2013-programme/security-enhanced-se-android-bringing-flexible-mac-android/), 2013 Network and Distributed System Security (NDSS) Symposium.
-
 # Other Resources
 
 * The SELinux kernel README - https://github.com/SELinuxProject/selinux-kernel/blob/main/README.md
 * The SELinux Notebook - https://github.com/selinuxproject/selinux-notebook
 * SELinux userspace wiki - https://github.com/selinuxproject/selinux/wiki
+* Presentations and Papers - https://github.com/SELinuxProject/selinux/wiki/Presentation-and-Papers
 * Paul Moore's blog (SELinux kernel maintainer), https://www.paul-moore.com/blog/
 * Linux kernel documentation - https://www.kernel.org/doc/html/latest/index.html
 * Linux source code cross referencer - https://elixir.bootlin.com/linux/latest/source
