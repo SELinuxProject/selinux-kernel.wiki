@@ -167,7 +167,7 @@ SELinux has a public mailing list for developers, subscribe via https://subspace
 * The SELinux kernel README - https://github.com/SELinuxProject/selinux-kernel/blob/main/README.md
 * The SELinux Notebook - https://github.com/selinuxproject/selinux-notebook
 * SELinux userspace wiki - https://github.com/selinuxproject/selinux/wiki
-* Presentations and Papers - https://github.com/SELinuxProject/selinux/wiki/Presentation-and-Papers
+* Presentations and Papers - https://github.com/SELinuxProject/selinux/wiki/Presentations-and-Papers
 * Paul Moore's blog (SELinux kernel maintainer), https://www.paul-moore.com/blog/
 * Linux kernel documentation - https://www.kernel.org/doc/html/latest/index.html
 * Linux source code cross referencer - https://elixir.bootlin.com/linux/latest/source
