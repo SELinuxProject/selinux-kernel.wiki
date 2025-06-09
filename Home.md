@@ -1,2 +1,2 @@
 Welcome to the SELinux Kernel wiki on GitHub.
-You may also be interested in the SELinux userspace [wiki](https://github.com/SELinuxProject/selinux/wiki).
+You may also be interested in the SELinux userspace [wiki](https://github.com/SELinuxProject/selinux/wiki) or the [Other Resources](https://github.com/SELinuxProject/selinux/wiki/Other-Resources) page.
