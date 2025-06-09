@@ -113,7 +113,73 @@ You will need to look at dmesg or cat /proc/kmsg output or journalctl -kb output
 
 # Debug your kernel
 
-Refer to https://docs.kernel.org/process/debugging/index.html
+Refer to https://docs.kernel.org/process/debugging/index.html for general information.
+
+## Prerequisites:
+
+* Install gdb-server on the testing platform: `sudo dnf install gdb-gdbserver`
+* Install QEMU
+* Get a kernel:
+* Clone linux repo, checkout desired version
+* make menuconfig and enable "Provide GDB Scripts  for kernel debugging" under 'Kernel hacking → Compile-time checks and compiler options'
+* Finally make and install your kernel
+
+## QEMU Setup:
+
+We will need the following to invoke QEMU with its necessary arguments:
+
+* -kernel can be your installed vmlinuz at boot such as /boot/vmlinuz-6.10.0 or your bzImage located within /arch/x86/boot of your kernel build tree
+* -initrd is your initial ram filesystem, again the one that we got from installing should be acceptable: /boot/initramfs-6.10.0.img
+* -hda is our designated disk that we have to create like so:
+
+    $ dd if=/dev/zero of=qemu-disk bs=1M count=2048
+    $ mkfs.ext4 qemu-disk
+
+Note: my example uses "mkfs.ext4", – it's important that your chosen filesystem is supported on your initrd and kernel, otherwise it will hang forever or otherwise fail while mounting the root filesystem. If you're using your installed initrd (from /boot), you should use your host's filesystem. ext4 should be generally good, though.
+
+The filesystem needs actual files too, otherwise you'll get a failure during the root filesystem switch. Install whatever flavor of minimal linux you want (I'll do fedora):
+
+Mount your sparkly new disk we made:
+
+    sudo losetup -fP qemu-disk --show (if this doesn't work, try sudo modprobe loop)
+    sudo mount -o rw /dev/loop0 /mnt
+    sudo dnf --installroot=/mnt --releasever=42 install @core
+    sudo chroot /mnt followed by  passwd (set your root password and ensure you can login)
+    echo "/dev/sda / ext4 defaults 0 1" | sudo tee -a /mnt/etc/fstab
+
+We're finished, so unmount:
+
+    sudo umount /mnt
+    sudo losetup -d /dev/loop0
+
+## Launch QEMU!
+
+    sudo qemu-system-x86_64 -kernel ~/bzImage -initrd /boot/initramfs-6.10.0.img -hda qemu-disk -append "root=/dev/sda nokaslr console=ttyS0" -m 1024 -nographic
+
+Now we can try attaching gdb:
+* Rerun the above command, adding the options '-s -S', which makes gdbserver begin listening on port -1234 and starts the CPU in a stopped state, respectively.
+* Run 'gdb <vmlinux-here>', where that argument is your compiled kernel's vmlinux binary
+* Load the symbol table upon prompt, connect to your waiting QEMU instance with `target remote :1234`
+* Finally, you can set a breakpoint on a common function, like do_sys_open which triggers on an ls  command to verify you can debug.
+
+## Secure Copy
+
+If you want to have an easier means for file transfer, you can add the following netdev argument:
+
+    sudo qemu-system-x86_64 -kernel ~/bzImage -initrd /boot/initramfs-6.10.0.img -hda qemu-disk -append "root=/dev/sda nokaslr console=ttyS0" -m 1024 -nographic -netdev user,id=net0,hostfwd=tcp::2222-:22 -device e1000,netdev=net0
+
+This will allow you to direct ssh traffic to your VM through port 2222 like so:
+
+    scp -P 2222 <some_path> root@localhost:<some_path>)
+
+## Debugging a Module
+
+If you want to debug a loadable kernel module, you can follow these steps:
+
+* Resize your QEMU disk if necessary to accommodate the kernel modules
+* Expand the filesystem using something like xfs_growfs within QEMU
+* Now mount and copy your modules (/lib/modules/<desiredKernelVersion>) to the same path on the QEMU disk
+* Re-load QEMU with GDB attached, and at long last you can follow the Linux documentation link at the top (Load lx-symbols, then set breakpoints for whatever module's functions, etc.). Happy debugging!
 
 # Add new permissions
 
