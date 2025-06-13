@@ -97,11 +97,11 @@ Verify that you are running the kernel you built.
     # Check that the correct version and your username@hostname is listed along with the build timestamp.
     cat /proc/version
 
-Build and run the SELinux kernel testsuite. NB This requires that you have installed the dependencies mentioned in the README, ala:
+Build and run the SELinux kernel testsuite. NB This requires that you have installed the dependencies mentioned in the README.md file, ala:
 
-    sudo dnf install perl-Test perl-Test-Harness perl-Test-Simple selinux-policy-devel gcc libselinux-devel net-tools netlabel_tools iptables lksctp-tools-devel attr libbpf-devel keyutils-libs-devel quota xfsprogs-devel libuuid-devel   e2fsprogs jfsutils dosfstools rdma-core-devel
+    sudo dnf install perl-Test perl-Test-Harness perl-Test-Simple selinux-policy-devel gcc libselinux-devel net-tools netlabel_tools iptables-nft lksctp-tools-devel attr libbpf-devel keyutils-libs-devel quota xfsprogs-devel libuuid-devel   e2fsprogs jfsutils dosfstools rdma-core-devel
 
-The above list may be incomplete; always check the README for the most current list.
+The above list may be incomplete; always check the README.md file for the most current list.
 Then you can run the testsuite.
 
     cd selinux-testsuite
@@ -110,6 +110,14 @@ Then you can run the testsuite.
 Confirm that there are no failures.
 
 You will need to look at dmesg or cat /proc/kmsg output or journalctl -kb output to see any warnings/errors reported as a result of the debugging options; it is often good to check after running the testsuite to see if anything was reported during the run. KASAN, KFENCE, KCSAN, UBSAN, and KMEMLEAK usage are described in https://docs.kernel.org/dev-tools/index.html
+
+# Run static checkers on your kernel
+
+Install and use sparse to check your kernel changes. ToDo: Add instructions for smatch too.
+
+    sudo dnf install sparse
+    cd linux
+    make C=2 security/selinux/*.o security/selinux/ss/*.o
 
 # Debug your kernel
 
