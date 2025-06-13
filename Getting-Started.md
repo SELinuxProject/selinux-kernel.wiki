@@ -113,11 +113,17 @@ You will need to look at dmesg or cat /proc/kmsg output or journalctl -kb output
 
 # Run static checkers on your kernel
 
-Install and use sparse to check your kernel changes. ToDo: Add instructions for smatch too.
+Install and use sparse to check your kernel changes.
 
     sudo dnf install sparse
     cd linux
     make C=2 security/selinux/*.o security/selinux/ss/*.o
+
+Ditto for smatch.
+
+    sudo dnf install smatch
+    cd linux
+    make CHECK=smatch C=2 security/selinux/*.o security/selinux/ss/*.o
 
 # Debug your kernel
 
