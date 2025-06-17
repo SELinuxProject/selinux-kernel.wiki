@@ -240,7 +240,7 @@ See https://docs.kernel.org/process/development-process.html, https://docs.kerne
 
 # Public mailing list
 
-SELinux has a public mailing list for developers, subscribe via https://subspace.kernel.org/vger.kernel.org.html#selinux. It is generally wise to read relevant postings to the list before beginning any area of new work. Searchable mailing list archives are available externally at https://lore.kernel.org/selinux/ . Patches for SELinux are tracked via https://patchwork.kernel.org/project/selinux/list/ .
+SELinux has a public mailing list for developers, subscribe by sending an email to [selinux+subscribe@vger.kernel.org](mailto:selinux+subscribe@vger.kernel.org). It is generally wise to read relevant postings to the list before beginning any area of new work. Searchable mailing list archives are available externally at https://lore.kernel.org/selinux/ . Patches for SELinux are tracked via https://patchwork.kernel.org/project/selinux/list/ .
 
 # Other Resources
 
