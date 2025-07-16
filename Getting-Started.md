@@ -7,6 +7,8 @@ When doing SELinux development, it is easiest to use a Linux distribution that e
 
 Traditionally one names the Linux kernel tree “linux”. Don’t leave it as selinux or it will conflict with the userspace clone below. The dev branch is where all new development happens.
 
+    # If you do not already have git installed, install it first by running:
+    #     sudo dnf install git
     git clone -b dev https://git.kernel.org/pub/scm/linux/kernel/git/pcmoore/selinux.git linux
 
 ## Clone the SELinux kernel testsuite
@@ -63,7 +65,7 @@ Then you can configure and build your kernel:
     ./scripts/kconfig/merge_config.sh .config ../selinux-testsuite/defconfig
     # Optionally, customize your config - see below.
     make menuconfig
-    # Compile the kernel
+    # Compile the kernel, if you have multiple CPUs, use make -jN where N=number of CPUs for a parallel build
     make
     # Install the kernel and its modules
     sudo make modules_install install
