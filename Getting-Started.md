@@ -224,6 +224,19 @@ To temporarily add the permissions to your base policy and policy headers for te
     sudo semodule -r base
     sudo cp all_perms.spt /usr/share/selinux/devel/include/support
 
+# Adding a New SELinux Policy Capability
+
+When adding new or modified SELinux hook functions that check already existing SELinux permissions, it is generally necessary to wrap the new logic in a conditional based on a "SELinux policy capability" (not to be confused with a Linux capability) so that the new logic only takes effect on systems with newer policies that support them.
+
+You can find an example of defining and using a SELinux policy capability in this way for the kernel at:
+https://github.com/SELinuxProject/selinux-kernel/commit/d1d991efaf34606d500dcbd28bedc0666eeec8e2
+
+You will also need to patch the SELinux userspace to define this policy capability, which you can find an example of in:
+https://github.com/SELinuxProject/selinux/commit/9c7c6e15a2c6bb8d53c41b8fa4890df6228fa83c
+
+This then requires enabling the policy capability in order to run your tests, which you can find an example of how to do in:
+https://github.com/SELinuxProject/selinux-testsuite/commit/023b79b8319e5fe222fb5af892c579593e1cbc50
+
 # Possible tasks
 
 SELinux kernel issues are listed at https://github.com/SELinuxProject/selinux-kernel/issues
