@@ -224,7 +224,7 @@ To temporarily add the permissions to your base policy and policy headers for te
     sudo semodule -r base
     sudo cp all_perms.spt /usr/share/selinux/devel/include/support
 
-# Adding a New SELinux Policy Capability
+# Adding a new SELinux policy capability
 
 When adding new or modified SELinux hook functions that check already existing SELinux permissions, it is generally necessary to wrap the new logic in a conditional based on a "SELinux policy capability" (not to be confused with a Linux capability) so that the new logic only takes effect on systems with newer policies that support them.
 
