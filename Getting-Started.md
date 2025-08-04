@@ -104,6 +104,8 @@ Then you can safely reboot.
 
     sudo reboot
 
+Select your kernel from the grub menu. It should be the one at the top of the list, but you may need to cursor up to it and hit return.
+
 # Test your kernel
 
 Verify that you are running the kernel you built.
