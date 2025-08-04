@@ -88,7 +88,19 @@ NB You may want to do a make menuconfig after the merge_config.sh and selectivel
 
 # Boot your kernel
 
-Before rebooting, make sure you have unhidden the GRUB menu or know how to unhide it at boot so you can select your new kernel, see https://fedoraproject.org/wiki/Changes/HiddenGrubMenu
+Before rebooting, make sure you have unhidden the GRUB menu or know how to unhide it at boot so you can select your new kernel, see https://fedoraproject.org/wiki/Changes/HiddenGrubMenu .
+
+    # Unhide the grub menu
+    sudo grub2-editenv - unset menu_auto_hide
+
+Also, be sure to change the grub menu timeout from 0 to a positive integer, e.g. 5, to give yourself time to make a selection.
+
+    # Change GRUB_TIMEOUT from 0 to 5
+    sudo nano /etc/default/grub
+    # Regenerate your grub2 configuration.
+    sudo grub2-mkconfig -o /boot/grub2/grub.cfg
+
+Then you can safely reboot.
 
     sudo reboot
 
