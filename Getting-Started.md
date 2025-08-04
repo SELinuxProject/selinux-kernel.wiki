@@ -257,6 +257,28 @@ See https://docs.kernel.org/process/development-process.html, https://docs.kerne
 
 SELinux has a public mailing list for developers, subscribe by sending an email to [selinux+subscribe@vger.kernel.org](mailto:selinux+subscribe@vger.kernel.org). It is generally wise to read relevant postings to the list before beginning any area of new work. Searchable mailing list archives are available externally at https://lore.kernel.org/selinux/ . Patches for SELinux are tracked via https://patchwork.kernel.org/project/selinux/list/ .
 
+# Submitting patches
+
+See [git-send-email](https://git-scm.com/docs/git-send-email) and [submitting-patches](https://docs.kernel.org/process/submitting-patches.html) for how to configure git-send-email for sending patches inline within email messages as required by the SELinux maintainers. To send patches for SELinux, use one of the following examples depending on what your patch is for (kernel, testsuite, userspace):
+
+## Submitting a Kernel Patch
+
+You will send the patch via git send-email to the [selinux@vger.kernel.org](mailto:selinux@vger.kernel.org) mailing list with the set of SELinux kernel maintainers explicitly cc'd. The command below is for sending the topmost patch from your repository; if you need to send more than one patch or you are sending a patch from a file instead, you will need to adjust the command line accordingly. See MAINTAINERS in the linux directory for a list of maintainers for each Linux subsystem, and/or use the ./scripts/get_maintainer.pl script to generate a list of potential maintainers from your patch file. NB I do not blindly add all email addresses produced by the get_maintainer.pl script because not all are truly maintainers or relevant to the patch in question; the script looks at MAINTAINERS but also looks to see who has recently committed to the same file. I recommend pruning its output to only the most relevant mailing list(s) and maintainer(s).
+
+    git send-email -1 --to=selinux@vger.kernel.org --cc=paul@paul-moore.com --cc=stephen.smalley.work@gmail.com --cc=omosnace@redhat.com
+
+## Submitting a Testsuite Patch
+
+You will send the patch in almost exactly the same way but should add a subject prefix to indicate that the patch is for the testsuite.
+
+    git send-email --subject-prefix="PATCH testsuite" -1 --to=selinux@vger.kernel.org --cc=paul@paul-moore.com --cc=stephen.smalley.work@gmail.com --cc=omosnace@redhat.com
+
+## Submitting a Userspace Patch
+
+This follows a similar process but using a different subject prefix and there is no requirement/expectation to cc individual maintainers for the SELinux userspace since there is a larger and different set of SELinux userspace maintainers than the kernel or testsuite.
+
+    git send-email --subject-prefix="PATCH userspace" -1 --to=selinux@vger.kernel.org
+
 # Other Resources
 
 * [SELinux Other Resources](https://github.com/SELinuxProject/selinux/wiki/Other-Resources)
