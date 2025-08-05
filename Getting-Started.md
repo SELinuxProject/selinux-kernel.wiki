@@ -253,6 +253,19 @@ https://github.com/SELinuxProject/selinux-testsuite/commit/023b79b8319e5fe222fb5
 
 # Possible tasks
 
+Before undertaking a new task, it is a good idea to first post to the selinux@vger.kernel.org mailing list to see if anyone else is already working on it.
+
+LSM/SELinux coverage tasks:
+* Audit the set of LSM hooks, especially those added recently, and check whether SELinux is missing implementations for any that are relevant.
+  * See https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/include/linux/lsm_hook_defs.h for recent additions.
+  * Check https://git.kernel.org/pub/scm/linux/kernel/git/pcmoore/lsm.git/log/security/selinux/hooks.c?h=dev and https://git.kernel.org/pub/scm/linux/kernel/git/pcmoore/selinux.git/log/security/selinux/hooks.c?h=dev to see if SELinux hook functions have been added already.
+* Audit the set of system calls, especially those added recently, and check whether LSM has one or more hooks that provide control of the system call. If not, add LSM hooks and SELinux hook function implementations for the new system call.
+  * See https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/arch/x86/entry/syscalls/syscall_64.tbl for recent additions.
+  * Use https://elixir.bootlin.com/linux/latest/source or https://opensource.com/article/21/7/linux-kernel-trace-cmd or https://github.com/x2c3z4/kernel_visualization to determine if there are LSM hooks already covering the new system call(s).
+  * If no, add LSM hooks and SELinux hook function implementations to cover all such system call(s).
+  * If yes, check whether the existing LSM hooks are adequate to control the system call, e.g. are all security-relevant parameters passed to the existing hooks, is there any reason to distinguish the new system call from others that call the same LSM hooks, etc.
+  * If the existing hooks are inadequate, extend them or add new ones to address.
+
 SELinux kernel issues are listed at https://github.com/SELinuxProject/selinux-kernel/issues
 
 SELinux userspace issues (some of which also involve kernel changes) are listed at https://github.com/SELinuxProject/selinux/issues
