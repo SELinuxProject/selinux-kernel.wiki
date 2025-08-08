@@ -15,7 +15,7 @@ Traditionally one names the Linux kernel tree “linux”. Don’t leave it as s
 
     git clone https://github.com/SELinuxProject/selinux-testsuite.git
 
-## (Optional) Clone the Git Verification Scripts
+## Clone the Git Verification Scripts
 
 This repository has some tooling used by Paul Moore, LSM/SELinux/audit kernel maintainer, to validate patches. Running these scripts on your patches may help catch things up front that he would otherwise complain about.
 
