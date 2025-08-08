@@ -32,14 +32,14 @@ This repository has some tooling used by Paul Moore, LSM/SELinux/audit kernel ma
     # 40-linux_codespell runs codespell to check spelling.
     # You should only be concerned with new spelling errors introduced by your patch.
 
-If you run git format-patch -1 (or -N for however many patches you want to check) to generate the patch files, you can then run the following script on a clean copy of the dev branch to run all of these scripts on all of the patch files, failing if the patch doesn't apply or build and logging any warnings to a verify.log file for review.
+If you run git format-patch -1 (or -N for however many patches you want to check) to generate the patch files, you can then run the following script on a clean copy of the dev branch to run all of these scripts on all of the patch files, logging any errors or warnings to a verify.log file for review.
 
     #!/bin/sh
     rm -f verify.log
     for f in *.patch; do
-       (git am $f |& tee -a verify.log) || (echo Failed on $f; exit 1);
+       (git am $f |& tee -a verify.log) || echo Failed on $f && exit 1;
        ../git-verification_scripts/verify.linux.d/10-linux_checkpatch |& tee -a verify.log;
-       (../git-verification_scripts/verify.linux.d/20-linux_build |& tee -a verify.log) || (echo Failed on $f; exit 1;)
+       (../git-verification_scripts/verify.linux.d/20-linux_build |& tee -a verify.log) || echo Failed on $f && exit 1;)
        ../git-verification_scripts/verify.linux.d/30-linux_style |& tee -a verify.log;
        ../git-verification_scripts/verify.linux.d/40-linux_codespell |& tee -a verify.log;
     done
