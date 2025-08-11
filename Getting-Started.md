@@ -278,6 +278,8 @@ LSM/SELinux coverage tasks:
   * If yes, check whether the existing LSM hooks are adequate to control the system call, e.g. are all security-relevant parameters passed to the existing hooks, is there any reason to distinguish the new system call from others that call the same LSM hooks, etc.
   * If the existing hooks are inadequate, extend them or add new ones to address.
 
+See the separate [SELinux Namespaces](https://github.com/stephensmalley/selinuxns/issues) issue tracker for SELinux namespace tasks.
+
 SELinux kernel issues are listed at https://github.com/SELinuxProject/selinux-kernel/issues
 
 SELinux userspace issues (some of which also involve kernel changes) are listed at https://github.com/SELinuxProject/selinux/issues
@@ -285,8 +287,6 @@ SELinux userspace issues (some of which also involve kernel changes) are listed 
 SELinux testsuite issues are listed at https://github.com/SELinuxProject/selinux-testsuite/issues
 
 Outstanding patches for the SELinux kernel, userspace, and testsuite can be found at: https://patchwork.kernel.org/project/selinux/list/
-
-See the separate [SELinux Namespaces](https://github.com/stephensmalley/selinuxns/issues) issue tracker for SELinux namespace tasks.
 
 # Linux development process
 
@@ -302,7 +302,7 @@ See [git-send-email](https://git-scm.com/docs/git-send-email) and [submitting-pa
 
 ## Submitting a Kernel Patch
 
-You will send the patch via git send-email to the [selinux@vger.kernel.org](mailto:selinux@vger.kernel.org) mailing list with the set of SELinux kernel maintainers explicitly cc'd. The command below is for sending the topmost patch from your repository; if you need to send more than one patch or you are sending a patch from a file instead, you will need to adjust the command line accordingly. See MAINTAINERS in the linux directory for a list of maintainers for each Linux subsystem, and/or use the ./scripts/get_maintainer.pl script to generate a list of potential maintainers from your patch file. NB I do not blindly add all email addresses produced by the get_maintainer.pl script because not all are truly maintainers or relevant to the patch in question; the script looks at MAINTAINERS but also looks to see who has recently committed to the same file. I recommend pruning its output to only the most relevant mailing list(s) and maintainer(s).
+You will send the patch via git send-email to the [selinux@vger.kernel.org](mailto:selinux@vger.kernel.org) mailing list with the set of SELinux kernel maintainers explicitly cc'd. The command below is for sending the topmost patch from your repository; if you need to send more than one patch or you are sending a patch from a file instead, you will need to adjust the command line accordingly. See MAINTAINERS in the linux directory for a list of maintainers for each Linux subsystem, and/or use the ./scripts/get_maintainer.pl script to generate a list of potential maintainers from your patch file. NB I do not blindly add all email addresses produced by the get_maintainer.pl script because not all are truly maintainers or relevant to the patch in question; the script looks at MAINTAINERS but also looks to see who has recently committed to the same file. I recommend pruning its output to only the most relevant mailing list(s) and maintainer(s). If someone else has commented on a previous version of your patch, it is good practice to explicitly cc them on subsequent revisions and use a --subject-prefix that specifies the version of the patch e.g. --subject-prefix="PATCH v2", along with putting a summary of the changes since the previous version below the diffstat before the patch itself.
 
     git send-email -1 --to=selinux@vger.kernel.org --cc=paul@paul-moore.com --cc=stephen.smalley.work@gmail.com --cc=omosnace@redhat.com
 
