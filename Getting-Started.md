@@ -308,7 +308,7 @@ You will send the patch via git send-email to the [selinux@vger.kernel.org](mail
 
 ## Submitting a Testsuite Patch
 
-You will send the patch in almost exactly the same way but should add a subject prefix to indicate that the patch is for the testsuite.
+You will send the patch in almost exactly the same way but should add a subject prefix to indicate that the patch is for the testsuite. Provide enough context in the patch description to allow someone not already familiar with it to replicate what you did to run the tests, including citing any requisite dependencies for the kernel or userspace and identifying any new policy capabilities or permissions required. See https://github.com/SELinuxProject/selinux-testsuite/commit/023b79b8319e5fe222fb5af892c579593e1cbc50 for an example description.
 
     git send-email --subject-prefix="PATCH testsuite" -1 --to=selinux@vger.kernel.org --cc=paul@paul-moore.com --cc=stephen.smalley.work@gmail.com --cc=omosnace@redhat.com
 
