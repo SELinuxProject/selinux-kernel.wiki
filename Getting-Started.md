@@ -306,6 +306,17 @@ You will send the patch via git send-email to the [selinux@vger.kernel.org](mail
 
     git send-email -1 --to=selinux@vger.kernel.org --cc=paul@paul-moore.com --cc=stephen.smalley.work@gmail.com --cc=omosnace@redhat.com
 
+## Submitting a Multiple Patch Series
+
+When sending a multiple patch series rather than a single patch, it is generally recommended to include a cover letter for the series that provides an overall summary of the changes and full diffstat of all the patches. This can be done as shown in the following example, used to create and send version 7 of the SELinux namespace patch series to the list.
+
+    # generate patch files for all patches starting from origin/dev with a v7 prefix and a cover letter
+    git format-patch -o out -v7 origin/dev.. --cover-letter
+    # edit the cover letter and fill in the subject line and a description
+    nano out/v7-0000-cover-letter.patch
+    # send the cover letter and patches
+    git send-email out/*.patch --to=selinux@vger.kernel.org --cc=paul@paul-moore.com --cc=omosnace@redhat.com
+
 ## Submitting a Testsuite Patch
 
 You will send the patch in almost exactly the same way but should add a subject prefix to indicate that the patch is for the testsuite. Provide enough context in the patch description to allow someone not already familiar with it to replicate what you did to run the tests, including citing any requisite dependencies for the kernel or userspace and identifying any new policy capabilities or permissions required. See https://github.com/SELinuxProject/selinux-testsuite/commit/023b79b8319e5fe222fb5af892c579593e1cbc50 for an example description.
