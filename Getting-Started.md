@@ -252,7 +252,7 @@ To temporarily add the permissions to your base policy and policy headers for te
 
 # Adding a new SELinux policy capability
 
-When adding new or modified SELinux hook functions that check already existing SELinux permissions, it is generally necessary to wrap the new logic in a conditional based on a "SELinux policy capability" (not to be confused with a Linux capability) so that the new logic only takes effect on systems with newer policies that support them.
+When adding new or modified SELinux hook functions that check already existing SELinux permissions or changing filesystem labeling behavior, it is generally necessary to wrap the new logic in a conditional based on a "SELinux policy capability" (not to be confused with a Linux capability) so that the new logic only takes effect on systems with newer policies that support them.
 
 You can find an example of defining and using a SELinux policy capability in this way for the kernel at:
 https://github.com/SELinuxProject/selinux-kernel/commit/d1d991efaf34606d500dcbd28bedc0666eeec8e2
