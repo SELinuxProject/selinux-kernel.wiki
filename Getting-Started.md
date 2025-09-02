@@ -302,13 +302,15 @@ See [git-send-email](https://git-scm.com/docs/git-send-email) and [submitting-pa
 
 ## Submitting a Kernel Patch
 
+First ensure that your patch is clean with respect to ./scripts/checkpatch.pl and optimally run the other scripts from Paul Moore's git-verification_scripts
+repository described above.
 You will send the patch via git send-email to the [selinux@vger.kernel.org](mailto:selinux@vger.kernel.org) mailing list with the set of SELinux kernel maintainers explicitly cc'd. The command below is for sending the topmost patch from your repository; if you need to send more than one patch or you are sending a patch from a file instead, you will need to adjust the command line accordingly. See MAINTAINERS in the linux directory for a list of maintainers for each Linux subsystem, and/or use the ./scripts/get_maintainer.pl script to generate a list of potential maintainers from your patch file. NB I do not blindly add all email addresses produced by the get_maintainer.pl script because not all are truly maintainers or relevant to the patch in question; the script looks at MAINTAINERS but also looks to see who has recently committed to the same file. I recommend pruning its output to only the most relevant mailing list(s) and maintainer(s). If someone else has commented on a previous version of your patch, it is good practice to explicitly cc them on subsequent revisions and use a --subject-prefix that specifies the version of the patch e.g. --subject-prefix="PATCH v2", along with putting a summary of the changes since the previous version below the diffstat before the patch itself.
 
     git send-email -1 --to=selinux@vger.kernel.org --cc=paul@paul-moore.com --cc=stephen.smalley.work@gmail.com --cc=omosnace@redhat.com
 
 ## Submitting a Multiple Patch Series
 
-When sending a multiple patch series rather than a single patch, it is generally recommended to include a cover letter for the series that provides an overall summary of the changes and full diffstat of all the patches. This can be done as shown in the following example, used to create and send version 7 of the SELinux namespace patch series to the list.
+When sending a multiple patch series rather than a single patch, it is generally recommended to include a cover letter for the series that provides an overall summary of the changes and full diffstat of all the patches. This can be done as shown in the following example, used to create and send version 7 of the SELinux namespace patch series to the list. Note that you only need to do this for a multi-patch series for any one of the kernel, userspace, or testsuite, not for a series of patches where you only have one patch for each of these repositories.
 
     # generate patch files for all patches starting from origin/dev with a v7 prefix and a cover letter
     git format-patch -o out -v7 origin/dev.. --cover-letter
@@ -319,6 +321,7 @@ When sending a multiple patch series rather than a single patch, it is generally
 
 ## Submitting a Testsuite Patch
 
+First ensure that ./tools/check-syntax reports no diffs; if so, you can use ./tools/check-syntax -f to automatically fix any formatting problems.
 You will send the patch in almost exactly the same way but should add a subject prefix to indicate that the patch is for the testsuite. Provide enough context in the patch description to allow someone not already familiar with it to replicate what you did to run the tests, including citing any requisite dependencies for the kernel or userspace and identifying any new policy capabilities or permissions required. See https://github.com/SELinuxProject/selinux-testsuite/commit/023b79b8319e5fe222fb5af892c579593e1cbc50 for an example description.
 
     git send-email --subject-prefix="PATCH testsuite" -1 --to=selinux@vger.kernel.org --cc=paul@paul-moore.com --cc=stephen.smalley.work@gmail.com --cc=omosnace@redhat.com
