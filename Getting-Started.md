@@ -37,9 +37,10 @@ If you run git format-patch -1 (or -N for however many patches you want to check
     #!/bin/sh
     rm -f verify.log
     for f in *.patch; do
-       (git am $f |& tee -a verify.log) || exit 1;
+       echo "Applying $f" >> verify.log
+       git am $f || exit 1;
        ../git-verification_scripts/verify.linux.d/10-linux_checkpatch |& tee -a verify.log;
-       (../git-verification_scripts/verify.linux.d/20-linux_build |& tee -a verify.log) || exit 1;
+       ../git-verification_scripts/verify.linux.d/20-linux_build || exit 1;
        ../git-verification_scripts/verify.linux.d/30-linux_style |& tee -a verify.log;
        ../git-verification_scripts/verify.linux.d/40-linux_codespell |& tee -a verify.log;
     done
