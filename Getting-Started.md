@@ -336,7 +336,8 @@ This follows a similar process but using a different subject prefix and there is
 # Tips for maintainers
 
 * Consider installing and using [b4](https://b4.docs.kernel.org/en/latest/) for verifying and applying patches.
-* Use [patchwork](https://patchwork.kernel.org/project/selinux/list/) for tracking patches, updating the state of each patch to reflect where it is in the workflow. 
+* Use [patchwork](https://patchwork.kernel.org/project/selinux/list/) for tracking patches, updating the state of each patch to reflect where it is in the workflow.
+* Check [sashiko](https://sashiko.dev/#/?list=org.kernel.vger.selinux) for agentic reviews of SELinux kernel patches. These are also sent to the mailing list but do not assume the original submitter has seen them since they may not be a subscriber.
 
 # Other Resources
 
