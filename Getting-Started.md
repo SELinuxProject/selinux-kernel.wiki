@@ -128,7 +128,7 @@ Verify that you are running the kernel you built.
 
 Build and run the SELinux kernel testsuite. NB This requires that you have installed the dependencies mentioned in the README.md file, ala:
 
-    sudo dnf install perl-Test perl-Test-Harness perl-Test-Simple selinux-policy-devel gcc libselinux-devel net-tools netlabel_tools iptables-nft lksctp-tools-devel attr libbpf-devel keyutils-libs-devel quota xfsprogs-devel libuuid-devel   e2fsprogs jfsutils dosfstools rdma-core-devel
+    sudo dnf install perl-Test perl-Test-Harness perl-Test-Simple perl-lib selinux-policy-devel gcc libselinux-devel net-tools netlabel_tools nftables iptables-nft lksctp-tools-devel attr libbpf-devel keyutils-libs-devel quota xfsprogs-devel libuuid-devel e2fsprogs f2fs-tools jfsutils dosfstools btrfs-progs rdma-core-devel liburing-devel
 
 The above list may be incomplete; always check the README.md file for the most current list.
 Then you can run the testsuite.
