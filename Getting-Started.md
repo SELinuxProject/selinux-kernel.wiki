@@ -303,7 +303,7 @@ See [git-send-email](https://git-scm.com/docs/git-send-email) and [submitting-pa
 
 ## Submitting a Kernel Patch
 
-First ensure that your patch is clean with respect to ./scripts/checkpatch.pl and optimally run the other scripts from Paul Moore's git-verification_scripts
+First ensure that your patch is clean with respect to ./scripts/checkpatch.pl --strict and optimally run the other scripts from Paul Moore's git-verification_scripts
 repository described above.
 You will send the patch via git send-email to the [selinux@vger.kernel.org](mailto:selinux@vger.kernel.org) mailing list with the set of SELinux kernel maintainers explicitly cc'd. The command below is for sending the topmost patch from your repository; if you need to send more than one patch or you are sending a patch from a file instead, you will need to adjust the command line accordingly. See MAINTAINERS in the linux directory for a list of maintainers for each Linux subsystem, and/or use the ./scripts/get_maintainer.pl script to generate a list of potential maintainers from your patch file. NB I do not blindly add all email addresses produced by the get_maintainer.pl script because not all are truly maintainers or relevant to the patch in question; the script looks at MAINTAINERS but also looks to see who has recently committed to the same file. I recommend pruning its output to only the most relevant mailing list(s) and maintainer(s). If someone else has commented on a previous version of your patch, it is good practice to explicitly cc them on subsequent revisions and use a --subject-prefix that specifies the version of the patch e.g. --subject-prefix="PATCH v2", along with putting a summary of the changes since the previous version below the diffstat before the patch itself.
 
